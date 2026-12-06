@@ -38,3 +38,30 @@ jobs:
           else
             gh release create "${TAG}" dist/* --generate-notes --title "${TAG}"
           fi
+
+  windows-executable:
+    needs: release
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install IPulse and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install . pyinstaller
+      - name: Build standalone Windows executable
+        run: python -m PyInstaller --onefile --name ipulse --paths src src/ipulse/cli.py
+      - name: Package Windows executable
+        run: Compress-Archive -Path dist/ipulse.exe -DestinationPath dist/IPulse-Windows-x64.zip
+      - name: Upload Windows executable to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF -replace '^refs/tags/', ''
+          gh release upload $tag dist/IPulse-Windows-x64.zip --clobber
