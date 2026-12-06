@@ -32,13 +32,14 @@ python -m pip install git+https://github.com/DavidRazi/IPulse.git
 
 ### Windows executable
 
-Download `IPulse-Windows-x64.zip` from the [latest GitHub release](https://github.com/DavidRazi/IPulse/releases/latest), extract it, and run `ipulse.exe` from PowerShell:
+Download `IPulse-Windows-x64.zip` from the [latest GitHub release](https://github.com/DavidRazi/IPulse/releases/latest) and extract it. Run `ipulse.exe` from PowerShell with an IP address:
 
 ```powershell
 .\ipulse.exe 8.8.8.8
 ```
 
 The standalone executable does not require a separate Python installation.
+If you open `ipulse.exe` directly, enter the IP address at its prompt; the window will wait for Enter after showing the result so it does not disappear before you can read it.
 
 ## Usage
 
@@ -83,8 +84,8 @@ ipulse 8.8.8.8 --api-url "https://ipapi.co/{ip}/json/"
 Create and push a version tag to start a GitHub Release build:
 
    ```bash
-   git tag v1.1.1
-   git push origin v1.1.1
+   git tag v1.1.2
+   git push origin v1.1.2
    ```
 
 The included workflow builds wheel and source distributions and a standalone Windows x64 executable, then attaches them to the GitHub Release. GitHub also provides source archives for each release. Installing from the GitHub repository is supported; publishing to PyPI is a separate optional setup.
