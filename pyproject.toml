@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ipulse"
-version = "1.0.0"
+version = "1.1.0"
 description = "A command-line tool for looking up public IP address information."
 readme = "README.md"
 requires-python = ">=3.9"
