@@ -83,8 +83,8 @@ ipulse 8.8.8.8 --api-url "https://ipapi.co/{ip}/json/"
 Create and push a version tag to start a GitHub Release build:
 
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.1.1
+   git push origin v1.1.1
    ```
 
 The included workflow builds wheel and source distributions and a standalone Windows x64 executable, then attaches them to the GitHub Release. GitHub also provides source archives for each release. Installing from the GitHub repository is supported; publishing to PyPI is a separate optional setup.
