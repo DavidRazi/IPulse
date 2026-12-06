@@ -10,6 +10,7 @@ import sys
 from typing import Any
 
 import requests
+from . import __version__
 
 DEFAULT_API_URL = "https://ipapi.co/{ip}/json/"
 TIMEOUT_SECONDS = 10
@@ -31,7 +32,7 @@ def lookup_ip(ip: str, api_url: str = DEFAULT_API_URL) -> dict[str, Any]:
     try:
         response = requests.get(
             api_url.format(ip=str(address)),
-            headers={"User-Agent": "IPulse/1.0"},
+            headers={"User-Agent": f"IPulse/{__version__}"},
             timeout=TIMEOUT_SECONDS,
         )
         response.raise_for_status()
@@ -98,7 +99,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=os.environ.get("IP_LOOKUP_API_URL", DEFAULT_API_URL),
         help="API URL template containing {ip} (or set IP_LOOKUP_API_URL)",
     )
-    parser.add_argument("--version", action="version", version="%(prog)s 1.0.0")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return parser
 
 
